@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Прототип 7steps: конструктор треков из карточек, видео, квизов и форм со прохождением по короткой ссылке.">
 <title>Прототип 7steps</title>
+<link id="site-icon" rel="icon" type="image/svg+xml" href="assets/favicon-burgundy.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1391,6 +1392,7 @@ function toast(msg) {
 /* отделка рамы iPhone: переключатель Cosmic Orange / Burgundy */
 function setFrame(f) {
   document.documentElement.dataset.frame = f;
+  document.getElementById("site-icon").href = `assets/favicon-${f}.svg`;
   document.querySelectorAll(".frame-switch .swatch").forEach((b) =>
     b.setAttribute("aria-pressed", String(b.dataset.frame === f)));
   try { localStorage.setItem("frame-color", f); } catch (e) {}
