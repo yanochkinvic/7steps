@@ -1,0 +1,1406 @@
+<!doctype html>
+<html lang="ru" data-frame="burgundy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Прототип 7steps: конструктор треков из карточек, видео, квизов и форм со прохождением по короткой ссылке.">
+<title>Прототип 7steps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Hallmark · v2.0.0 · built: the project · redesign: restyle · scope: app · surface: absolute · theme: locked (DESIGN.md 7steps) · genre: modern-minimal · job: собрать трек, посмотреть прохождение */
+  /* critique: операционный инструмент на системе AgoraPulse — один оранжевый действия, Cabin, плоские панели с невидимым бордером, стекло на плавающих поверхностях, сцена — iPhone Pro Max */
+  /* Hallmark · waive 7b · surface: absolute declared in the stamp · white sheets over grey page ground are the locked system inherited from agorapulse */
+  /* Hallmark · waive 24b · device wall is a material dimension, not layout spacing · user asked for the iphone frame wall twice thinner, 12px down to 6px */
+  /* NOTE · noscript перечисляет все три экрана (62) · рама iPhone Pro Max нарисована по прямому запросу пользователя: устройство и есть витрина продукта (47a) · glassmorphism по прямому запросу пользователя, только на плавающих поверхностях */
+
+  :root {
+    --c-primary: #ff5500;
+    --c-primary-icon: #ff6726;
+    --c-on-primary: #ffffff;
+    --c-secondary: #7a66f0;
+    --c-tertiary: #3a9efe;
+    --c-teal: #2fd9c4;
+    --c-red: #ff5353;
+    --c-ink: #021a41;
+    --c-neutral: #344563;
+    --c-muted: #5d6a82;
+    --c-soft: #67768d;
+    --c-label: #8d98aa;
+    --c-divider: #c8ccd3;
+    --c-border: #f0f1f4;
+    --c-surface: #ffffff;
+    --c-surface-gray: #f0f1f4;
+    --c-surface-hover: #f5f5f7;
+    --c-surface-tint: #f9f9fa;
+    --c-surface-preview: #f5f6f7;
+    --t-primary: #fff9f4;
+    --t-primary-soft: #ffece3;
+    --t-secondary: #f6f8ff;
+    --t-tertiary: #f5fdff;
+    --t-teal: #f3fffe;
+    --t-red: #fff9f9;
+    --t-success: #eaf6ee;
+    --c-success: #1e7a38;
+    --c-info: #178dfe;
+    --c-device-ink: #0d0f14;
+
+    --f-main: "Cabin", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+    --r-control: 4px;
+    --r-menu: 6px;
+    --r-inner: 8px;
+    --r-scene: 10px;
+    --r-overlay: 12px;
+    --r-card: 16px;
+    --r-button: 24px;
+    --r-pill: 999px;
+
+    --sp-2xs: 4px;
+    --sp-xs: 8px;
+    --sp-sm: 12px;
+    --sp-md: 16px;
+    --sp-lg: 24px;
+
+    --glass-bg: rgba(255, 255, 255, .72);
+    --glass-edge: rgba(255, 255, 255, .65);
+    --glass-dark: rgba(2, 26, 65, .82);
+    --glass-inner: rgba(255, 255, 255, .8);
+    --metal-edge: rgba(255, 224, 200, .7);
+    --metal-edge-dark: rgba(140, 42, 6, .5);
+    --stories-rest: rgba(2, 26, 65, .15);
+    --grad-metal: linear-gradient(145deg, #ffd6b8 0%, #ff9a5e 16%, #ff6726 36%, #ef4d08 54%, #b8390a 72%, #ff8f55 88%, #ffc4a3 100%);
+    --grad-metal-btn: linear-gradient(180deg, #ffab72 0%, #e84e0a 55%, #b8390a 100%);
+    /* стопы отделки Burgundy: база = Pantone 6076 C, измерён с официального чипа (#472a42) */
+    --bu-hi: #d9c2d6; --bu-light: #6d4468; --bu-base: #472a42; --bu-deep: #361c33; --bu-shadow: #251022; --bu-warm: #96648f; --bu-rim: #e6cfe3;
+    --bu-btn-hi: #7a4d74; --bu-btn-deep: #331930;
+    --bu-tint: #f9f3f7; --bu-tint-soft: #f1e6ee;
+    --c-frame-orange: #ff6726;
+    --bu-edge: rgba(217, 194, 214, .7);
+    --bu-edge-dark: rgba(30, 10, 28, .55);
+    --bu-sh: 0 24px 48px -12px rgba(24, 8, 22, .3);
+
+    --sh-card: 0 11px 24px -10px rgba(0, 0, 0, .12);
+    --sh-pop: 0 11px 24px -10px rgba(0, 0, 0, .12);
+    --sh-device: 0 24px 48px -12px rgba(90, 30, 6, .24);
+
+    --ease: .2s ease;
+  }
+
+  /* Тема Burgundy: рама iPhone + все оранжевые акценты системы поверх Cosmic Orange */
+  :root[data-frame="burgundy"] {
+    --c-primary: var(--bu-base);
+    --c-primary-icon: var(--bu-light);
+    --t-primary: var(--bu-tint);
+    --t-primary-soft: var(--bu-tint-soft);
+    --grad-metal: linear-gradient(145deg, var(--bu-hi) 0%, var(--bu-light) 16%, var(--bu-base) 36%, var(--bu-deep) 54%, var(--bu-shadow) 72%, var(--bu-warm) 88%, var(--bu-rim) 100%);
+    --grad-metal-btn: linear-gradient(180deg, var(--bu-btn-hi) 0%, var(--bu-btn-deep) 55%, var(--bu-shadow) 100%);
+    --metal-edge: var(--bu-edge);
+    --metal-edge-dark: var(--bu-edge-dark);
+    --sh-device: var(--bu-sh);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; overflow-x: clip; }
+  html { color-scheme: light; }
+  body {
+    font-family: var(--f-main);
+    background: var(--c-surface-tint);
+    color: var(--c-ink);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background: var(--t-primary-soft); color: var(--c-ink); }
+  body { caret-color: var(--c-primary); }
+  html { scrollbar-width: thin; scrollbar-color: var(--c-divider) transparent; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: var(--c-divider); border-radius: var(--r-pill); border: 3px solid var(--c-surface-tint); }
+  ::-webkit-scrollbar-track { background: transparent; }
+
+  :focus-visible {
+    outline: 2px solid var(--c-primary);
+    outline-offset: 2px;
+    border-radius: var(--r-menu);
+  }
+  button { font-family: inherit; }
+
+  .ic { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  .noscript-note { margin: 24px auto; max-width: 520px; text-align: center; color: var(--c-muted); }
+
+  /* ===== Шапка (стекло) ===== */
+  header.app {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border-bottom: 1px solid var(--glass-edge);
+    box-shadow: inset 0 1px 0 var(--glass-inner);
+    display: flex; align-items: center; gap: var(--sp-lg);
+    padding: 12px 24px;
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    header.app { background: var(--c-surface); }
+  }
+  .logo { font-weight: 700; font-size: 16px; letter-spacing: -.01em; display: flex; align-items: center; gap: var(--sp-xs); color: var(--c-ink); }
+  .logo .badge7 {
+    background: var(--c-primary); color: var(--c-on-primary); border-radius: var(--r-inner);
+    width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700;
+  }
+  nav.tabs { display: flex; gap: var(--sp-2xs); }
+  nav.tabs a {
+    text-decoration: none; color: var(--c-neutral); font-weight: 600; font-size: 16px;
+    padding: 8px 16px; border-radius: var(--r-pill);
+    display: inline-flex; align-items: center; gap: var(--sp-xs);
+    transition: background-color var(--ease), color var(--ease);
+  }
+  nav.tabs a:hover { background: var(--t-primary); color: var(--c-ink); }
+  nav.tabs a:active { transform: translateY(1px); }
+  nav.tabs a.active { background: var(--t-primary); color: var(--c-ink); font-weight: 700; }
+  nav.tabs a.active::before {
+    content: ""; width: 6px; height: 6px; border-radius: 50%;
+    background: var(--c-primary); flex: none;
+  }
+  .top-hint { margin-left: auto; color: var(--c-muted); font-size: 12px; line-height: 1.3; }
+
+  /* Переключатель отделки рамы iPhone */
+  .frame-switch {
+    display: inline-flex; align-items: center; gap: var(--sp-2xs);
+    border: 1px solid var(--c-border); border-radius: var(--r-pill); padding: 4px;
+    background: var(--c-surface);
+  }
+  .frame-switch .sw-label { font-size: 12px; font-weight: 600; color: var(--c-soft); padding: 0 2px 0 6px; }
+  .frame-switch .swatch {
+    width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--c-border);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    background: var(--c-surface); padding: 0;
+    transition: border-color var(--ease), background-color var(--ease);
+  }
+  .frame-switch .swatch .dot { width: 14px; height: 14px; border-radius: 50%; }
+  .frame-switch .swatch .dot.orange { background: var(--c-frame-orange); }
+  .frame-switch .swatch .dot.burgundy { background: var(--bu-base); }
+  .frame-switch .swatch:hover { border-color: var(--c-divider); }
+  .frame-switch .swatch:active { transform: translateY(1px); }
+  .frame-switch .swatch[aria-pressed="true"] { border-color: var(--c-primary); background: var(--t-primary); }
+  .frame-switch .swatch:focus-visible { outline: 2px solid var(--c-primary); outline-offset: 2px; }
+
+  main { padding: var(--sp-lg); max-width: 1280px; margin: 0 auto; }
+  section.page { display: none; }
+  section.page.visible { display: block; animation: fade .18s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  h2.page-title { font-size: 22px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; margin: var(--sp-xs) 0 var(--sp-2xs); overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  .page-sub { color: var(--c-muted); font-size: 14px; line-height: 1.4; margin: 0 0 20px; }
+
+  /* ===== Кнопки ===== */
+  .btn {
+    font: 600 13px/18px var(--f-main);
+    border-radius: var(--r-pill); border: 1px solid var(--c-divider);
+    background: var(--c-surface); color: var(--c-ink);
+    padding: 8px 16px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: var(--sp-xs);
+    transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+    box-shadow: none;
+  }
+  .btn:hover { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+  .btn.primary:hover { background: var(--c-surface); color: var(--c-primary); }
+  .btn:focus-visible { outline-offset: 1px; }
+  .btn:disabled { opacity: .4; cursor: not-allowed; }
+  .btn .ic { width: 14px; height: 14px; }
+
+  /* ===== Главная: карточки треков ===== */
+  .home-toolbar { display: flex; align-items: center; gap: var(--sp-sm); margin-bottom: var(--sp-md); }
+  .home-toolbar label { font-size: 13px; color: var(--c-muted); display: flex; gap: var(--sp-xs); align-items: center; cursor: pointer; }
+  .home-toolbar input { accent-color: var(--c-primary); }
+  .tracks-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px;
+  }
+  .track-card {
+    background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card);
+    overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
+    transition: transform var(--ease), box-shadow var(--ease);
+  }
+  .track-card:hover { transform: translateY(-2px); box-shadow: var(--sh-card); }
+  .track-cover {
+    height: 112px; position: relative; margin: var(--sp-sm); border-radius: var(--r-inner);
+    display: flex; align-items: flex-end; padding: var(--sp-sm);
+  }
+  .fam-orange { background: var(--t-primary); }
+  .fam-purple { background: var(--t-secondary); }
+  .fam-teal { background: var(--t-teal); }
+  .fam-orange .cover-ico { color: var(--c-primary-icon); }
+  .fam-purple .cover-ico { color: var(--c-secondary); }
+  .fam-teal .cover-ico { color: var(--c-teal); }
+  .cover-ico .ic { width: 44px; height: 44px; stroke-width: 1.5; }
+  .status {
+    display: inline-flex; align-items: center; gap: var(--sp-xs);
+    background: var(--c-surface); color: var(--c-ink);
+    font-size: 11px; font-weight: 700; padding: 4px 12px; border-radius: var(--r-pill);
+    border: 1px solid var(--c-border);
+  }
+  .track-cover .status { position: absolute; top: var(--sp-sm); right: var(--sp-sm); }
+  .status .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--c-muted); }
+  .status.published .dot { background: var(--c-success); }
+  .track-card .body { padding: 2px 16px 16px; display: flex; flex-direction: column; gap: var(--sp-xs); flex: 1; min-width: 0; }
+  .track-card h3 { margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -.01em; overflow-wrap: break-word; min-width: 0; }
+  .track-meta { color: var(--c-soft); font-size: 13px; display: flex; gap: var(--sp-md); font-variant-numeric: tabular-nums; }
+  .track-meta span { display: inline-flex; align-items: center; gap: var(--sp-2xs); }
+  .track-meta .ic { width: 14px; height: 14px; color: var(--c-label); }
+  .completion-bar { height: 4px; border-radius: var(--r-pill); background: var(--c-surface-gray); overflow: hidden; }
+  .completion-bar i { display: block; height: 100%; background: var(--c-success); border-radius: var(--r-pill); }
+  .track-card .actions { display: flex; gap: var(--sp-xs); margin-top: auto; padding-top: var(--sp-xs); flex-wrap: wrap; }
+  .track-card .actions a {
+    font-size: 13px; font-weight: 600; text-decoration: none;
+    padding: 8px 12px; border-radius: var(--r-pill); border: 1px solid var(--c-divider); color: var(--c-ink);
+    display: inline-flex; align-items: center; gap: var(--sp-2xs);
+    transition: background-color var(--ease), color var(--ease), border-color var(--ease);
+  }
+  .track-card .actions a .ic { width: 13px; height: 13px; }
+  .track-card .actions a:active { transform: translateY(1px); }
+  .track-card .actions a:hover { background: var(--t-primary); border-color: var(--c-primary); color: var(--c-ink); }
+  .track-card .actions a.primary { background: var(--c-primary); border-color: var(--c-primary); color: var(--c-on-primary); }
+  .track-card .actions a.primary:hover { background: var(--c-surface); color: var(--c-primary); }
+
+  .track-card.add {
+    border: 2px dashed var(--c-divider); background: transparent; box-shadow: none;
+    align-items: center; justify-content: center; min-height: 250px; cursor: pointer;
+    color: var(--c-muted); font-weight: 600; font-size: 14px; text-decoration: none; text-align: center;
+    transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+  }
+  .track-card.add:hover { border-color: var(--c-primary); color: var(--c-ink); background: var(--t-primary); transform: none; }
+  .track-card.add:hover .plus { border-color: var(--c-primary); color: var(--c-primary); }
+  .track-card.add .plus {
+    width: 44px; height: 44px; margin: 0 auto var(--sp-xs); border-radius: 50%;
+    border: 1.5px solid var(--c-divider); display: flex; align-items: center; justify-content: center;
+    color: var(--c-muted);
+  }
+  .track-card.add:hover .plus { border-color: var(--c-primary); color: var(--c-primary); }
+
+  /* ===== Конструктор ===== */
+  .builder-layout {
+    display: grid; grid-template-columns: 230px minmax(0, 1fr) 360px; gap: var(--sp-md); align-items: start;
+  }
+  .col-panel { background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card); }
+  .col-head {
+    padding: var(--sp-sm) 16px; border-bottom: 1px solid var(--c-border);
+    font-weight: 700; font-size: 13px; color: var(--c-ink);
+    display: flex; align-items: baseline; justify-content: space-between; gap: var(--sp-sm);
+  }
+  .col-head #steps-count { font-size: 12px; font-weight: 600; color: var(--c-soft); font-variant-numeric: tabular-nums; }
+
+  /* Палитра */
+  .palette { padding: var(--sp-sm); display: flex; flex-direction: column; gap: var(--sp-xs); }
+  .tool {
+    display: flex; gap: var(--sp-sm); align-items: center; width: 100%; text-align: left;
+    border: 1px solid var(--c-border); border-radius: var(--r-overlay); padding: var(--sp-sm); cursor: pointer;
+    transition: border-color var(--ease), background-color var(--ease); background: var(--c-surface);
+    font: inherit; color: inherit;
+  }
+  .tool:hover { border-color: var(--c-primary); background: var(--t-primary); }
+  .tool:active { transform: translateY(1px); }
+  .tool > span:last-child { min-width: 0; }
+  .tool small { display: block; color: var(--c-soft); font-size: 12px; line-height: 1.3; overflow-wrap: break-word; }
+  .tool .ico {
+    width: 44px; height: 44px; border-radius: var(--r-control); background: var(--c-surface); border: 1px solid var(--c-border);
+    display: flex; align-items: center; justify-content: center; color: var(--c-primary);
+    flex: none;
+  }
+  .tool .ico .ic { width: 22px; height: 22px; }
+  .tool b { font-size: 14px; font-weight: 600; display: block; }
+
+  /* Центр: шапка трека + шаги */
+  .builder-center { display: flex; flex-direction: column; gap: var(--sp-md); min-width: 0; }
+  .track-header { padding: var(--sp-md); display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .track-header .row1 { display: flex; gap: var(--sp-sm); align-items: center; }
+  .track-header input.track-name {
+    font-size: 20px; font-weight: 600; letter-spacing: -.01em;
+    border: 1px solid var(--c-border); border-radius: var(--r-inner);
+    padding: 8px 12px; flex: 1; min-width: 0; background: var(--c-surface-tint); font-family: inherit; color: var(--c-ink);
+    transition: border-color var(--ease), background-color var(--ease);
+  }
+  .track-header input.track-name:focus { outline: none; border-color: var(--c-primary); background: var(--c-surface); }
+  .track-header input.track-name:focus-visible { outline: none; }
+  .publish-state { font-size: 13px; color: var(--c-muted); display: flex; align-items: center; gap: var(--sp-xs); flex-wrap: wrap; }
+  .publish-state .st-ic { display: inline-flex; color: var(--c-success); }
+  .publish-state .st-ic.draft { color: var(--c-muted); }
+  .publish-state .st-ic .ic { width: 16px; height: 16px; }
+  .publish-state .link { background: var(--t-primary-soft); padding: 2px 8px; border-radius: var(--r-pill); color: var(--c-ink); font-weight: 600; }
+
+  .steps-list { display: flex; flex-direction: column; gap: var(--sp-xs); padding: var(--sp-sm); }
+  .step-row {
+    display: flex; align-items: center; gap: var(--sp-sm);
+    border: 1px solid var(--c-border); border-radius: var(--r-overlay); padding: var(--sp-sm); background: var(--c-surface); cursor: pointer;
+    transition: border-color var(--ease), background-color var(--ease);
+    min-width: 0;
+  }
+  .step-row:hover { border-color: var(--c-divider); }
+  .step-row.selected { border-color: var(--c-primary); background: var(--t-primary); }
+  .step-row .num {
+    width: 26px; height: 26px; border-radius: var(--r-menu); background: var(--c-surface-hover);
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--c-muted);
+    flex-shrink: 0; font-variant-numeric: tabular-nums;
+  }
+  .step-row.selected .num { background: var(--c-surface); color: var(--c-ink); }
+  .step-row .type-ico { color: var(--c-primary); display: inline-flex; flex-shrink: 0; }
+  .step-row .type-ico .ic { width: 19px; height: 19px; }
+  .step-row input.step-title {
+    flex: 1; border: none; background: transparent; font: 600 14px/1.3 var(--f-main); color: var(--c-ink); min-width: 40px;
+  }
+  .step-row input.step-title:focus { outline: none; border-bottom: 2px solid var(--c-primary); border-radius: 1px; }
+  .step-row .step-tools { display: flex; gap: var(--sp-2xs); opacity: 0; transition: opacity var(--ease); }
+  .step-row:hover .step-tools, .step-row:focus-within .step-tools, .step-row.selected .step-tools { opacity: 1; }
+  .step-row .step-tools button {
+    border: none; background: var(--c-surface-hover); border-radius: var(--r-menu); width: 26px; height: 26px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; color: var(--c-muted);
+    transition: background-color var(--ease), color var(--ease);
+  }
+  .step-row .step-tools button .ic { width: 14px; height: 14px; }
+  .step-row .step-tools button:hover { background: var(--t-primary); color: var(--c-primary); }
+  .step-row .step-tools button.del:hover { background: var(--t-red); color: var(--c-red); }
+  .step-row.system { background: var(--c-surface-tint); }
+  .step-row.system .type-ico { color: var(--c-label); }
+  .step-row.system .type-tag { font-size: 11px; font-weight: 600; color: var(--c-muted); }
+  .add-step {
+    margin: 2px var(--sp-sm) var(--sp-sm); border: 2px dashed var(--c-border); border-radius: var(--r-overlay); padding: var(--sp-sm);
+    text-align: center; color: var(--c-muted); font-weight: 600; font-size: 14px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: var(--sp-xs);
+    transition: border-color var(--ease), color var(--ease), background-color var(--ease);
+  }
+  .add-step .ic { width: 15px; height: 15px; }
+  .add-step:hover { border-color: var(--c-primary); color: var(--c-ink); background: var(--t-primary); }
+  .steps-limit { padding: 0 16px var(--sp-sm); font-size: 12px; color: var(--c-soft); font-variant-numeric: tabular-nums; }
+
+  /* ===== Рама iPhone Pro Max ===== */
+  .preview-col { position: sticky; top: 88px; }
+  .preview-caption { font-size: 13px; color: var(--c-muted); text-align: center; margin-bottom: var(--sp-sm); }
+
+  .iphone {
+    width: 314px; max-width: 100%; margin: 0 auto; position: relative;
+    padding: 6px; border-radius: 48px;
+    background: var(--grad-metal);
+    box-shadow: var(--sh-device), inset 0 1px 1px var(--metal-edge), inset 0 -1px 1px var(--metal-edge-dark);
+  }
+  .iphone-btn {
+    position: absolute; width: 3px; border-radius: 2px;
+    background: var(--grad-metal-btn);
+  }
+  .iphone-btn.action { left: -2.5px; top: 118px; height: 30px; }
+  .iphone-btn.vol-up { left: -2.5px; top: 168px; height: 52px; }
+  .iphone-btn.vol-down { left: -2.5px; top: 230px; height: 52px; }
+  .iphone-btn.power { right: -2.5px; top: 172px; height: 84px; }
+  .iphone-btn.camera { right: -2.5px; top: 272px; height: 34px; }
+
+  .iphone-screen {
+    position: relative; width: 100%; height: 656px;
+    border: 3px solid var(--c-device-ink); border-radius: 44px;
+    background: var(--c-device-ink); overflow: hidden;
+  }
+  .island {
+    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
+    width: 88px; height: 26px; border-radius: var(--r-pill); background: var(--c-device-ink);
+    z-index: 6;
+  }
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 118px; height: 5px; border-radius: var(--r-pill);
+    background: var(--c-ink); opacity: .85; z-index: 7; pointer-events: none;
+  }
+  .iphone-screen .screen {
+    position: relative; width: 100%; height: 100%;
+    background: var(--c-surface); overflow: hidden;
+    display: flex; flex-direction: column; isolation: isolate; touch-action: pan-y pinch-zoom;
+  }
+
+  /* Экран посетителя */
+  .iphone-screen .screen.story-card { background: var(--t-primary); }
+  .iphone-screen .screen.story-final { background: var(--t-success); }
+  .iphone-screen .screen.story-media { background: var(--c-ink); color: white; }
+  .story-backdrop, .story-backdrop img, .story-backdrop video, .story-backdrop::after {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+  .story-backdrop { z-index: -1; pointer-events: none; }
+  .story-backdrop img, .story-backdrop video { object-fit: cover; }
+  .story-backdrop::after {
+    content: "";
+    background: linear-gradient(180deg, rgba(6, 11, 20, .84), transparent 24%, transparent 36%, rgba(6, 11, 20, .78) 60%, #060b14 100%);
+  }
+  .story-media ~ .home-indicator { background: white; }
+  .stories-bar { display: flex; gap: 3px; padding: 47px 16px 0; }
+  .stories-bar i { flex: 1; height: 3px; border-radius: var(--r-pill); background: var(--stories-rest); }
+  .stories-bar .done { background: var(--c-primary); opacity: .5; }
+  .stories-bar .current { background: var(--c-primary); }
+  .story-media .stories-bar i { background: rgba(255, 255, 255, .34); }
+  .story-media .stories-bar .done, .story-media .stories-bar .current { background: white; }
+  .screen-top {
+    display: flex; align-items: center; justify-content: space-between; gap: var(--sp-xs);
+    padding: 10px 16px 0; color: var(--c-ink);
+  }
+  .screen-top .counter { font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .screen-top .brand { font-size: 13px; font-weight: 700; }
+  .story-media .screen-top { color: white; }
+  .screen-content {
+    flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y pinch-zoom;
+    padding: 24px 18px 14px; display: flex; flex-direction: column;
+  }
+  .screen-content h4:focus { outline: none; }
+  .screen-bottom { padding: 8px 16px 24px; display: flex; gap: var(--sp-xs); }
+  .story-media .btn-next { background: white; color: var(--c-ink); border-color: white; }
+  .story-media .btn-next:hover { background: var(--c-surface-gray); border-color: var(--c-surface-gray); }
+  .story-media .btn-back, .story-media .story-play {
+    color: white; background: rgba(6, 11, 20, .68); border: 1px solid rgba(255, 255, 255, .45);
+  }
+  .story-media .btn-back:hover, .story-media .story-play:hover { background: var(--c-ink); }
+  .story-media button:focus-visible { outline-color: white; }
+  .btn-next {
+    flex: 1; font: 600 15px/1 var(--f-main);
+    background: var(--c-ink); color: var(--c-on-primary); border: 1px solid var(--c-ink);
+    border-radius: var(--r-pill); padding: 16px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-xs);
+    transition: background-color var(--ease), color var(--ease);
+    box-shadow: none;
+  }
+  .btn-next .ic { width: 15px; height: 15px; transition: transform var(--ease); }
+  .btn-next:hover { background: var(--c-surface); color: var(--c-ink); }
+  .btn-next:hover .ic { transform: translateX(3px); }
+  .btn-next:active { transform: translateY(1px); }
+  .btn-next:disabled { opacity: .35; cursor: not-allowed; }
+  .btn-back {
+    font: 600 14px/1 var(--f-main); background: var(--c-surface-gray); color: var(--c-ink);
+    border: none; border-radius: var(--r-pill); padding: 16px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    transition: background-color var(--ease);
+  }
+  .btn-back .ic { width: 15px; height: 15px; }
+  .btn-back:hover { background: var(--c-divider); }
+  .btn-back:active { transform: translateY(1px); }
+  .btn-back:disabled { opacity: .35; cursor: not-allowed; }
+
+  /* Типы шагов внутри телефона */
+  .story-copy { margin-top: auto; }
+  .story-copy h4, .st-quiz h4, .st-form h4, .st-final h4 {
+    margin: 0 0 10px; font-size: 30px; font-weight: 700; letter-spacing: -.025em;
+    line-height: 1.06; text-wrap: balance; overflow-wrap: anywhere;
+  }
+  .story-copy p { margin: 0; color: var(--c-muted); font-size: 15px; line-height: 1.45; white-space: pre-line; }
+  .story-media .story-copy p { color: white; }
+  .story-play {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    min-height: 44px; margin: 0 0 14px; padding: 0 12px;
+    background: var(--c-ink); color: white; border: 1px solid var(--c-ink);
+    border-radius: var(--r-pill); font: 700 13px/1 var(--f-main); cursor: pointer;
+  }
+  .story-play .ic { width: 18px; height: 18px; }
+  .story-play:disabled { cursor: default; }
+  .st-quiz, .st-form { margin: auto 0; }
+  .st-quiz h4, .st-form h4 { margin-bottom: 18px; font-size: 27px; }
+  .st-quiz .opts { display: flex; flex-direction: column; gap: var(--sp-xs); }
+  .st-quiz .opt {
+    display: flex; align-items: center; gap: var(--sp-sm);
+    border: 1.5px solid var(--c-divider); border-radius: var(--r-overlay); padding: var(--sp-sm) 16px;
+    background: var(--c-surface); cursor: pointer; text-align: left;
+    font: 600 15px/1.3 var(--f-main); color: var(--c-ink);
+    transition: border-color var(--ease), background-color var(--ease);
+  }
+  .st-quiz .opt:hover { border-color: var(--c-primary); }
+  .st-quiz .opt:active { transform: translateY(1px); }
+  .st-quiz .opt .radio {
+    width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--c-divider); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .st-quiz .opt.picked { border-color: var(--c-primary); background: var(--t-primary); }
+  .st-quiz .opt.picked .radio { border-color: var(--c-primary); }
+  .st-quiz .opt.picked .radio::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-primary); }
+  .st-quiz .opt.correct { border-color: var(--c-success); background: var(--t-success); }
+  .st-quiz .opt.correct .radio { border-color: var(--c-success); }
+  .st-quiz .opt.wrong { border-color: var(--c-red); background: var(--t-red); }
+  .st-quiz .opt.wrong .radio { border-color: var(--c-red); }
+  .quiz-feedback {
+    display: flex; align-items: flex-start; gap: var(--sp-xs);
+    margin-top: var(--sp-sm); font-size: 13.5px; font-weight: 600; padding: 8px var(--sp-sm); border-radius: var(--r-scene);
+    color: var(--c-ink); line-height: 1.4;
+  }
+  .quiz-feedback .ic { width: 16px; height: 16px; margin-top: 2px; }
+  .quiz-feedback.ok { background: var(--t-success); }
+  .quiz-feedback.ok .ic { color: var(--c-success); }
+  .quiz-feedback.err { background: var(--t-red); }
+  .quiz-feedback.err .ic { color: var(--c-red); }
+  .st-form { display: flex; flex-direction: column; gap: var(--sp-sm); }
+  .st-form .field { display: flex; flex-direction: column; gap: 4px; }
+  .st-form .field span { font-size: 13px; font-weight: 600; color: var(--c-neutral); }
+  .st-form .field input, .st-form .field textarea {
+    font: 400 15px/1.4 var(--f-main); border: 1.5px solid var(--c-divider); border-radius: var(--r-overlay);
+    padding: 12px; background: var(--c-surface); color: var(--c-ink); width: 100%;
+    transition: border-color var(--ease);
+  }
+  .st-form .field input::placeholder, .st-form .field textarea::placeholder { color: var(--c-label); }
+  .st-form .field input:focus, .st-form .field textarea:focus { outline: none; border-color: var(--c-primary); }
+  .st-final { text-align: center; margin: auto; display: flex; flex-direction: column; align-items: center; gap: var(--sp-2xs); }
+  .st-final .illus {
+    width: 96px; height: 96px; border-radius: 50%;
+    border: 1.5px solid var(--c-primary); color: var(--c-primary);
+    background: var(--t-primary);
+    display: flex; align-items: center; justify-content: center; margin-bottom: var(--sp-2xs);
+  }
+  .st-final .illus .ic { width: 44px; height: 44px; stroke-width: 1.5; }
+  .st-final p { color: var(--c-muted); font-size: 15px; margin: 0; }
+
+  /* ===== Страница прохождения ===== */
+  .view-wrap { display: flex; flex-direction: column; align-items: center; gap: var(--sp-sm); }
+  .url-mock {
+    display: inline-flex; align-items: center; gap: var(--sp-xs);
+    background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-pill);
+    padding: 8px 16px; font-size: 13px; color: var(--c-soft);
+  }
+  .url-mock .ic { width: 14px; height: 14px; color: var(--c-soft); }
+  .url-mock b { color: var(--c-ink); font-weight: 700; }
+  .view-note { color: var(--c-muted); font-size: 13px; line-height: 1.45; max-width: 420px; text-align: center; }
+
+  /* ===== Статистика трека ===== */
+  .back-link {
+    display: inline-flex; align-items: center; gap: var(--sp-2xs);
+    color: var(--c-muted); font-size: 13px; font-weight: 600; text-decoration: none;
+    padding: 2px 0; border-radius: var(--r-menu);
+    transition: color var(--ease);
+  }
+  .back-link .ic { width: 14px; height: 14px; }
+  .back-link:hover { color: var(--c-primary); }
+
+  .stats-title-row { display: flex; align-items: center; gap: var(--sp-sm); flex-wrap: wrap; }
+
+  .stats-metrics {
+    background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-card);
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-md) var(--sp-lg);
+    padding: var(--sp-md) var(--sp-lg); margin-bottom: var(--sp-md);
+  }
+  .stat-tile { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .stat-tile + .stat-tile { border-left: 1px solid var(--c-border); padding-left: var(--sp-lg); }
+  .stat-tile .t-label { display: inline-flex; align-items: center; gap: var(--sp-2xs); font-size: 12px; font-weight: 700; color: var(--c-muted); }
+  .stat-tile .t-label .ic { width: 14px; height: 14px; color: var(--c-label); }
+  .stat-tile .t-value { font-size: 28px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; color: var(--c-ink); font-variant-numeric: tabular-nums; }
+  .stat-tile .t-hint { font-size: 12px; line-height: 1.3; color: var(--c-soft); font-variant-numeric: tabular-nums; }
+
+  .stats-table-panel .col-head { align-items: center; }
+  .col-head .col-right { display: inline-flex; align-items: center; gap: var(--sp-sm); }
+  .col-head .head-note { font-size: 12px; font-weight: 600; color: var(--c-soft); font-variant-numeric: tabular-nums; }
+
+  .stats-table-wrap { overflow-x: auto; }
+  .stats-table { width: 100%; border-collapse: collapse; }
+  .stats-table th {
+    text-align: left; font: 700 13px/1.2 var(--f-main); color: var(--c-neutral);
+    padding: var(--sp-sm) 16px; border-bottom: 1px solid var(--c-border); white-space: nowrap;
+  }
+  .stats-table td { padding: var(--sp-sm) 16px; border-bottom: 1px solid var(--c-border); vertical-align: top; font-size: 14px; line-height: 1.45; }
+  .stats-table tbody tr:last-child td { border-bottom: none; }
+  .stats-table tbody tr { transition: background-color var(--ease); }
+  .stats-table tbody tr:hover { background: var(--c-surface-hover); }
+  .stats-table td.c-name { font-weight: 600; color: var(--c-ink); }
+  .stats-table td.c-email { color: var(--c-muted); white-space: nowrap; }
+  .stats-table td.c-task { color: var(--c-neutral); min-width: 240px; }
+  .stats-empty { padding: 40px 16px; text-align: center; color: var(--c-muted); font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .stats-metrics { grid-template-columns: 1fr 1fr; gap: var(--sp-md); padding: var(--sp-md); }
+    .stat-tile:nth-child(odd) { border-left: none; padding-left: 0; }
+  }
+
+  /* QR (стекло) */
+  .qr-box { background: var(--c-surface); border-radius: var(--r-inner); padding: var(--sp-xs); display: inline-block; color: var(--c-ink); }
+  .qr-box svg { display: block; }
+  .qr-box svg rect { fill: currentColor; }
+  .qr-box svg rect.bg { fill: var(--c-surface); }
+  .qr-popover {
+    position: absolute; z-index: 60; text-align: center; display: none;
+    background: var(--glass-bg);
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid var(--glass-edge);
+    box-shadow: var(--sh-pop), inset 0 1px 0 var(--glass-inner);
+    border-radius: var(--r-card);
+    padding: var(--sp-md);
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .qr-popover { background: var(--c-surface); }
+  }
+  .qr-popover.show { display: block; }
+  .qr-popover .cap { font-size: 12px; font-weight: 600; color: var(--c-muted); margin-top: var(--sp-xs); }
+
+  .toast {
+    position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(80px);
+    background: var(--glass-dark);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    color: var(--c-on-primary); font-weight: 600; font-size: 14px;
+    padding: 12px 20px; border-radius: var(--r-pill);
+    transition: transform .25s ease, opacity .25s ease;
+    z-index: 100; opacity: 0; pointer-events: none;
+  }
+  @supports not (backdrop-filter: blur(1px)) {
+    .toast { background: var(--c-ink); }
+  }
+  .toast.show { transform: translateX(-50%); opacity: 1; }
+
+  @media (max-width: 1080px) {
+    .builder-layout { grid-template-columns: minmax(0, 1fr); }
+    .preview-col { position: static; order: -1; }
+    nav.tabs { overflow-x: auto; scrollbar-width: none; }
+    nav.tabs::-webkit-scrollbar { display: none; }
+    nav.tabs a { padding: 8px 12px; white-space: nowrap; }
+    .top-hint { display: none; }
+  }
+  @media (max-width: 480px) {
+    main { padding: var(--sp-md); }
+    header.app { padding: 8px var(--sp-md); gap: var(--sp-sm); }
+    .logo .word { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    section.page.visible { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<noscript><p class="noscript-note">Прототипу 7steps нужен JavaScript: страницы и превью рендерятся в браузере.</p></noscript>
+
+<!-- SVG-спрайт: единая иконография, stroke 1.8, currentColor -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7 9.2h10M7 13h6"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M10.4 9.3v5.4l4.8-2.7z"/></symbol>
+    <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.3 12.3l2.5 2.5 4.9-5.1"/></symbol>
+    <symbol id="i-form" viewBox="0 0 24 24"><path d="M6.5 3.5h8l4 4v13h-12z"/><path d="M14.5 3.5v4h4M9.5 12h5M9.5 15.5h5"/></symbol>
+    <symbol id="i-final" viewBox="0 0 24 24"><path d="M6 21V4"/><path d="M6 5c2-1.4 4-1.4 6 0s4 1.4 6 0v8c-2 1.4-4 1.4-6 0s-4-1.4-6 0"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6 14l6-6 6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 10l6 6 6-6"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6.5A1.5 1.5 0 016.5 5H15"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><path d="M13.5 13.5h3v3h-3zM20.5 13.5v3M13.5 20.5h3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1.2 1.2"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1.2-1.2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 5.5L16 12l-6.5 6.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M9.2 7.6v8.8l7.6-4.4z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12m6-12v12"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.7-3.2 2.9-4.9 5.5-4.9 1 0 2 .3 2.8.8"/><circle cx="16.8" cy="9.5" r="2.6"/><path d="M16.6 14.8c2 .3 3.5 1.8 4 4.2"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7.5 20v-5.5M12 20V10M16.5 20v-8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.2 2"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l8.5 4.5L12 12 3.5 7.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 17L12 21.5l8.5-4.5"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 4.5l1.6 4.4 4.4 1.6-4.4 1.6L11 16.5l-1.6-4.4L5 10.5l4.4-1.6z"/><path d="M18.5 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9zM4.5 16.5l.8 1.7 1.7.8-1.7.8-.8 1.7-.8-1.7-1.7-.8 1.7-.8z"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.6 8.4l-1.9 5.3-5.3 1.9 1.9-5.3z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol>
+    <symbol id="i-party" viewBox="0 0 24 24"><path d="M4.5 19.5L8 11l5.5 5.5z"/><path d="M12.5 9.5l2.6-2.6M16.5 12.5l3-.8M15 5.5l.7-2.5M19.5 9l2-1.5"/></symbol>
+    <symbol id="i-status-ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.4 2.4 4.8-5"/></symbol>
+    <symbol id="i-status-draft" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  </defs>
+</svg>
+
+<header class="app">
+  <div class="logo"><span class="badge7">7</span><span class="word">steps</span></div>
+  <nav class="tabs">
+    <a href="#home" data-nav="home" class="active">Главная</a>
+    <a href="#builder" data-nav="builder">Конструктор</a>
+    <a href="#view" data-nav="view">Как видит посетитель</a>
+    <a href="#stats" data-nav="stats">Статистика</a>
+  </nav>
+  <div class="frame-switch" role="group" aria-label="Цветовая тема: Cosmic Orange или Burgundy">
+    <span class="sw-label">Тема</span>
+    <button type="button" class="swatch" data-frame="orange" aria-pressed="false" aria-label="Тема Cosmic Orange"><span class="dot orange"></span></button>
+    <button type="button" class="swatch" data-frame="burgundy" aria-pressed="true" aria-label="Тема Burgundy"><span class="dot burgundy"></span></button>
+  </div>
+  <div class="top-hint">Прототип-вайрфрейм без бэкенда; данные в памяти страницы</div>
+</header>
+
+<main>
+
+  <!-- ================= 1. Главная ================= -->
+  <section class="page visible" id="page-home">
+    <h2 class="page-title">Мои треки</h2>
+    <p class="page-sub">Обучения и цепочки опросов, которые вы собрали в конструкторе.</p>
+
+    <div class="home-toolbar">
+      <label><input type="checkbox" id="demo-toggle" checked> показать демо-данные (снимите, чтобы увидеть пустое состояние)</label>
+    </div>
+
+    <div class="tracks-grid" id="tracks-grid"></div>
+
+    <div class="qr-popover" id="qr-popover">
+      <div class="qr-box" id="qr-svg"></div>
+      <div class="cap" id="qr-cap"></div>
+    </div>
+  </section>
+
+  <!-- ================= 2. Конструктор ================= -->
+  <section class="page" id="page-builder">
+    <h2 class="page-title">Конструктор трека</h2>
+    <p class="page-sub">Палитра → последовательность шагов → живое превью в вертикальном формате.</p>
+
+    <div class="builder-layout">
+
+      <div class="col-panel">
+        <div class="col-head">Инструменты</div>
+        <div class="palette">
+          <button class="tool" data-add="card">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg></span>
+            <span><b>Карточка</b><small>Заголовок, текст, фото</small></span>
+          </button>
+          <button class="tool" data-add="video">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-video"/></svg></span>
+            <span><b>Видео</b><small>До 60 секунд, ссылка или файл</small></span>
+          </button>
+          <button class="tool" data-add="quiz">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-quiz"/></svg></span>
+            <span><b>Квиз</b><small>Вопрос с вариантами ответа</small></span>
+          </button>
+          <button class="tool" data-add="form">
+            <span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-form"/></svg></span>
+            <span><b>Форма</b><small>Сбор ответов: текст, выбор, шкала</small></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="builder-center">
+        <div class="col-panel track-header">
+          <div class="row1">
+            <input class="track-name" id="track-name" value="Онбординг нового клиента">
+            <button class="btn" id="btn-qr"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg>QR</button>
+            <button class="btn primary" id="btn-publish">Опубликовать</button>
+          </div>
+          <div class="publish-state" id="publish-state"></div>
+        </div>
+
+        <div class="col-panel">
+          <div class="col-head"><span>Шаги трека</span><span id="steps-count"></span></div>
+          <div class="steps-list" id="steps-list"></div>
+          <div class="add-step" id="add-step"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Добавить шаг</div>
+          <div class="steps-limit">Лимит тарифа Pro: 50 шагов; экспорт ответов CSV доступен всегда</div>
+        </div>
+      </div>
+
+      <div class="preview-col">
+        <div class="preview-caption" id="preview-caption">Превью прохождения</div>
+        <div class="iphone">
+          <span class="iphone-btn action"></span><span class="iphone-btn vol-up"></span><span class="iphone-btn vol-down"></span>
+          <span class="iphone-btn power"></span><span class="iphone-btn camera"></span>
+          <div class="iphone-screen">
+            <div class="screen" id="preview-screen"></div>
+            <div class="island"></div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    <div class="qr-popover" id="qr-popover-b" style="position:fixed">
+      <div class="qr-box" id="qr-svg-b"></div>
+      <div class="cap" id="qr-cap-b"></div>
+    </div>
+  </section>
+
+  <!-- ================= 3. Прохождение ================= -->
+  <section class="page" id="page-view">
+    <h2 class="page-title">Страница прохождения</h2>
+    <p class="page-sub">Посетитель открыл короткую ссылку с телефона, без регистрации и установки.</p>
+
+    <div class="view-wrap">
+      <div class="url-mock"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg><b>trk.su/x7Kp9</b>, онбординг нового клиента</div>
+      <div class="iphone">
+        <span class="iphone-btn action"></span><span class="iphone-btn vol-up"></span><span class="iphone-btn vol-down"></span>
+        <span class="iphone-btn power"></span><span class="iphone-btn camera"></span>
+        <div class="iphone-screen">
+          <div class="screen" id="view-screen"></div>
+          <div class="island"></div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+      <div class="view-note">Листайте шаги свайпом влево или вправо либо используйте кнопки.</div>
+    </div>
+  </section>
+
+  <!-- ================= 4. Статистика ================= -->
+  <section class="page" id="page-stats">
+    <a class="back-link" href="#home"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Все треки</a>
+    <div class="stats-title-row">
+      <h2 class="page-title" id="stats-title"></h2>
+      <span class="status" id="stats-status"></span>
+    </div>
+    <p class="page-sub" id="stats-sub"></p>
+
+    <div class="stats-metrics" id="stats-metrics"></div>
+
+    <div class="col-panel stats-table-panel">
+      <div class="col-head">
+        <span>Ответы посетителей</span>
+        <span class="col-right">
+          <span class="head-note" id="stats-count"></span>
+          <button class="btn" id="btn-csv"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg>Экспорт CSV</button>
+        </span>
+      </div>
+      <div class="stats-table-wrap">
+        <table class="stats-table">
+          <thead>
+            <tr><th>Имя</th><th>Email</th><th>Задача</th></tr>
+          </thead>
+          <tbody id="stats-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   Демо-данные трека (в памяти страницы; бэкенда в прототипе нет)
+   Иконки — ключи SVG-спрайта (#i-…), эмодзи убраны
+============================================================ */
+const ic = (n, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+
+const TOOLS = {
+  card:  { ico: "card",   name: "Карточка" },
+  video: { ico: "video",  name: "Видео" },
+  quiz:  { ico: "quiz",   name: "Квиз" },
+  form:  { ico: "form",   name: "Форма" },
+  final: { ico: "final",  name: "Финал" },
+};
+
+let track = {
+  published: true,
+  slug: "trk.su/x7Kp9",
+  steps: [
+    { type: "card", title: "Добро пожаловать!",
+      body: "За следующие 7 шагов, меньше чем за 5 минут, вы познакомитесь с нашей командой и тем, как мы работаем.\n\nНичего устанавливать не нужно: просто листайте.",
+      image: "assets/stories/welcome.jpg" },
+    { type: "card", title: "Как мы работаем",
+      body: "Мы небольшая студия. Берём в работу не больше 5 проектов одновременно, чтобы каждый вёл один человек, а не «команда».\n\nНа следующем шаге — короткое видео о процессе.",
+      image: "assets/stories/process.jpg" },
+    { type: "video", title: "Экскурсия по процессу", image: "assets/stories/welcome.jpg",
+      video: "assets/stories/process.mp4", duration: "0:08", note: "Демо: встреча и планирование проекта." },
+    { type: "quiz", title: "Проверьте себя",
+      question: "Сколько проектов студия берёт в работу одновременно?",
+      options: ["Сколько возьмут", "Не больше 5", "Только один"],
+      correct: 1, feedback: "Верно! Так у каждого проекта есть один ответственный человек." },
+    { type: "form", title: "Пара вопросов о вас",
+      fields: [
+        { label: "Ваше имя", type: "text", required: true },
+        { label: "Email для ответа", type: "email", required: true },
+        { label: "Какая задача у вас сейчас?", type: "textarea", required: false },
+      ] },
+    { type: "card", title: "Что дальше",
+      body: "Мы напишем вам в течение рабочего дня с планом первого шага и парой уточняющих вопросов.\n\nОстался последний шаг!",
+      image: "assets/stories/next.jpg" },
+    { type: "final", title: "Готово!", body: "Ответы уже у автора трека. Спасибо!" },
+  ],
+};
+
+const homeTracks = [
+  { title: "Онбординг нового клиента", icon: "users", fam: "orange", status: "published",
+    steps: 7, completions: 142, completion: 78, slug: "trk.su/x7Kp9",
+    stats: { views: 1240, starts: 182, completions: 142, rate: 78, avg: "4:12",
+      responses: [
+        { name: "Анна Смирнова", email: "anna.smirnova@example.com", task: "Ищу подрядчика на редизайн интернет-магазина, старт в январе" },
+        { name: "Дмитрий Ковалёв", email: "d.kovalev@example.com", task: "Нужен аудит воронки: трафик есть, заявок мало" },
+        { name: "Марина Ли", email: "marina.li@example.com", task: "Выбираем студию для серии лендингов в 2026 году" },
+        { name: "Сергей Оганесян", email: "s.oganesyan@example.com", task: "Собираю смету: сколько стоит «сайт + брендинг» под ключ?" },
+        { name: "Ольга Тимофеева", email: "olga.t@example.com", task: "Запускаем онлайн-школу, нужен технический партнёр" },
+      ] } },
+  { title: "Диагностика команды", icon: "chart", fam: "purple", status: "draft",
+    steps: 5, completions: 0, completion: 0, slug: null,
+    stats: { views: 0, starts: 0, completions: 0, rate: 0, avg: "—", responses: [] } },
+  { title: "Мини-курс: тайм-менеджмент", icon: "clock", fam: "teal", status: "published",
+    steps: 12, completions: 964, completion: 84, slug: "trk.su/tm2026",
+    stats: { views: 8315, starts: 1148, completions: 964, rate: 84, avg: "9:41",
+      responses: [
+        { name: "Ирина Волкова", email: "irina.volkova@example.com", task: "Не успеваю всё: нужна система планирования недели" },
+        { name: "Павел Ерёмин", email: "p.eremin@example.com", task: "Команда разъехалась по дедлайнам, хотим общий ритм" },
+        { name: "Ксения Белова", email: "ks.belova@example.com", task: "Прокрастинация: начинаю много, заканчиваю мало" },
+        { name: "Артём Гаврилов", email: "artem.gavrilov@example.com", task: "Совмещаю две работы, ищу способ экономить часы" },
+        { name: "Наталья Ким", email: "n.kim@example.com", task: "Готовлю марафон по продуктивности для своих клиентов" },
+      ] } },
+];
+
+let selectedStep = 0;
+let viewState = { idx: 0 };
+let statsTrack = 0;
+
+/* ============================================================
+   Роутер по hash
+============================================================ */
+function navigate() {
+  const [hash, trackNumber] = (location.hash || "#home").slice(1).split("/");
+  const page = ["home", "builder", "view", "stats"].includes(hash) ? hash : "home";
+  document.querySelectorAll(".screen video").forEach(video => video.pause());
+  document.querySelectorAll("section.page").forEach(s => s.classList.remove("visible"));
+  document.getElementById("page-" + page).classList.add("visible");
+  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
+  if (page === "builder") renderBuilder();
+  if (page === "view") { viewState = { idx: 0 }; renderViewer(); }
+  if (page === "stats") {
+    const index = Number(trackNumber) - 1;
+    statsTrack = Number.isInteger(index) && homeTracks[index] ? index : 0;
+    renderStats();
+  }
+}
+window.addEventListener("hashchange", navigate);
+
+/* ============================================================
+   Главная: сетка карточек
+============================================================ */
+function renderHome() {
+  const grid = document.getElementById("tracks-grid");
+  const showDemo = document.getElementById("demo-toggle").checked;
+  grid.innerHTML = "";
+
+  if (showDemo) {
+    homeTracks.forEach((t, idx) => {
+      const el = document.createElement("div");
+      el.className = "track-card";
+      el.tabIndex = 0;
+      el.setAttribute("role", "link");
+      el.setAttribute("aria-label", `Статистика трека «${t.title}»`);
+      el.innerHTML = `
+        <div class="track-cover fam-${t.fam}">
+          <span class="status ${t.status}"><i class="dot"></i>${t.status === "published" ? "Опубликован" : "Черновик"}</span>
+          <span class="cover-ico">${ic(t.icon)}</span>
+        </div>
+        <div class="body">
+          <h3>${t.title}</h3>
+          <div class="track-meta">
+            <span>${ic("layers")}${t.steps} шагов</span>
+            <span>${ic("eye")}${t.completions}</span>
+            <span>${ic("check")}${t.completion}%</span>
+          </div>
+          <div class="completion-bar"><i style="width:${t.completion}%"></i></div>
+          <div class="actions">
+            <a href="#builder" class="primary">Редактировать</a>
+            ${t.slug
+              ? `<a href="#" data-qr="${t.slug}">${ic("qr")}QR и ссылка</a>`
+              : `<a href="#">Продолжить</a>`}
+          </div>
+        </div>`;
+      const openStats = () => { location.hash = idx === 0 ? "stats" : `stats/${idx + 1}`; };
+      el.addEventListener("click", e => {
+        if (e.target.closest("a, button, input")) return; // кнопки карточки работают как раньше
+        openStats();
+      });
+      el.addEventListener("keydown", e => { if (e.key === "Enter") openStats(); });
+      grid.appendChild(el);
+    });
+  }
+
+  const add = document.createElement("a");
+  add.className = "track-card add";
+  add.href = "#builder";
+  add.innerHTML = `<div><div class="plus">${ic("plus")}</div>${showDemo ? "Создать трек" : "Пока нет ни одного трека.<br>Создайте первый, это 15 минут."}</div>`;
+  grid.appendChild(add);
+}
+document.getElementById("demo-toggle").addEventListener("change", renderHome);
+
+/* ============================================================
+   Статистика трека: метрики воронки + таблица ответов
+============================================================ */
+const fmtNum = n => n.toLocaleString("ru-RU");
+
+function renderStats() {
+  statsTrack = Math.min(statsTrack, homeTracks.length - 1);
+  const t = homeTracks[statsTrack];
+  const s = t.stats;
+
+  document.getElementById("stats-title").textContent = t.title;
+  const st = document.getElementById("stats-status");
+  st.className = "status " + t.status;
+  st.innerHTML = `<i class="dot"></i>${t.status === "published" ? "Опубликован" : "Черновик"}`;
+
+  document.getElementById("stats-sub").innerHTML = t.slug
+    ? `Ссылка активна: <b>${t.slug}</b> — статистика и ответы обновляются в реальном времени`
+    : "Трек ещё не опубликован: статистика появится, когда пройдут первые посетители";
+
+  const tile = (ico, label, value, hint) => `
+    <div class="stat-tile">
+      <span class="t-label">${ic(ico)}${label}</span>
+      <span class="t-value">${value}</span>
+      <span class="t-hint">${hint}</span>
+    </div>`;
+  document.getElementById("stats-metrics").innerHTML = [
+    tile("eye", "Просмотры", fmtNum(s.views), "уникальные открытия ссылки"),
+    tile("play", "Начала", fmtNum(s.starts), "нажали «Далее» на первом шаге"),
+    tile("check", "Завершения", fmtNum(s.completions), s.rate ? `${s.rate}% доходят до финала` : "нет завершений"),
+    tile("clock", "Среднее время", s.avg, "от открытия до финала"),
+  ].join("");
+
+  const tbody = document.getElementById("stats-tbody");
+  tbody.innerHTML = s.responses.length
+    ? s.responses.map(r => `
+        <tr>
+          <td class="c-name">${r.name}</td>
+          <td class="c-email">${r.email}</td>
+          <td class="c-task">${r.task}</td>
+        </tr>`).join("")
+    : `<tr><td colspan="3" class="stats-empty">Пока нет ни одного ответа: опубликуйте трек и поделитесь ссылкой или QR</td></tr>`;
+
+  document.getElementById("stats-count").textContent =
+    s.responses.length ? `${s.responses.length} ответов · последние 30 дней` : "0 ответов";
+}
+document.getElementById("btn-csv").addEventListener("click", () => {
+  const n = homeTracks[statsTrack].stats.responses.length;
+  toast(n ? `Демо: CSV с ${n} ответами выгружен` : "Демо: выгрузка пуста — ответов пока нет");
+});
+
+/* ============================================================
+   Фейковый QR (детерминированный паттерн)
+============================================================ */
+function fakeQR(svgEl, capEl, text) {
+  const n = 21, cell = 6, pad = 2;
+  let seed = 42;
+  const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  let rects = `<rect class="bg" width="100%" height="100%"/>`;
+  const eye = (x, y) => {
+    rects += `<rect x="${(pad+x)*cell}" y="${(pad+y)*cell}" width="${7*cell}" height="${7*cell}"/>`;
+    rects += `<rect class="bg" x="${(pad+x+1)*cell}" y="${(pad+y+1)*cell}" width="${5*cell}" height="${5*cell}"/>`;
+    rects += `<rect x="${(pad+x+2)*cell}" y="${(pad+y+2)*cell}" width="${3*cell}" height="${3*cell}"/>`;
+  };
+  const isEye = (x, y) =>
+    (x < 8 && y < 8) || (x > n-9 && y < 8) || (x < 8 && y > n-9);
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    if (!isEye(x, y) && rnd() > 0.55)
+      rects += `<rect x="${(pad+x)*cell}" y="${(pad+y)*cell}" width="${cell}" height="${cell}"/>`;
+  }
+  eye(0, 0); eye(n-7, 0); eye(0, n-7);
+  svgEl.innerHTML = `<svg width="${(n+pad*2)*cell}" height="${(n+pad*2)*cell}" xmlns="http://www.w3.org/2000/svg">${rects}</svg>`;
+  capEl.textContent = text;
+}
+
+document.addEventListener("click", e => {
+  const qrLink = e.target.closest("[data-qr]");
+  if (qrLink) {
+    e.preventDefault();
+    fakeQR(document.getElementById("qr-svg"), document.getElementById("qr-cap"), qrLink.dataset.qr);
+    const pop = document.getElementById("qr-popover");
+    const r = qrLink.getBoundingClientRect();
+    pop.style.left = Math.min(r.left, window.innerWidth - 220) + "px";
+    pop.style.top = (r.bottom + 10) + "px";
+    pop.classList.add("show");
+  } else {
+    document.getElementById("qr-popover").classList.remove("show");
+  }
+});
+
+/* ============================================================
+   Конструктор
+============================================================ */
+function renderBuilder() {
+  document.getElementById("track-name").value = track.steps.length ? "Онбординг нового клиента" : "Новый трек";
+  renderPublishState();
+  renderSteps();
+  renderPreview();
+}
+
+function renderPublishState() {
+  const el = document.getElementById("publish-state");
+  const btn = document.getElementById("btn-publish");
+  if (track.published) {
+    el.innerHTML = `<span class="st-ic">${ic("status-ok")}</span> Опубликован, ссылка активна: <span class="link">${track.slug}</span>, правки применяются сразу`;
+    btn.textContent = "Скрыть с публикации"; btn.classList.remove("primary");
+  } else {
+    el.innerHTML = `<span class="st-ic draft">${ic("status-draft")}</span> Черновик, ссылка активируется после публикации`;
+    btn.textContent = "Опубликовать"; btn.classList.add("primary");
+  }
+}
+
+function renderSteps() {
+  const list = document.getElementById("steps-list");
+  list.innerHTML = "";
+  track.steps.forEach((s, i) => {
+    const t = TOOLS[s.type];
+    const row = document.createElement("div");
+    row.className = "step-row" + (i === selectedStep ? " selected" : "") + (s.type === "final" ? " system" : "");
+    row.innerHTML = `
+      <span class="num">${i + 1}</span>
+      <span class="type-ico">${ic(t.ico)}</span>
+      <input class="step-title" value="${s.title}" ${s.type === "final" ? "disabled" : ""}>
+      ${s.type === "final" ? '<span class="type-tag">системный шаг</span>' : ""}
+      <span class="step-tools">
+        <button title="Выше"  data-act="up"   ${i === 0 ? "disabled" : ""}>${ic("up")}</button>
+        <button title="Ниже"  data-act="down" ${i === track.steps.length - 2 ? "disabled" : ""}>${ic("down")}</button>
+        <button title="Копировать" data-act="copy">${ic("copy")}</button>
+        <button title="Удалить" class="del" data-act="del">${ic("close")}</button>
+      </span>`;
+    row.addEventListener("click", e => {
+      const act = e.target.closest("button")?.dataset.act;
+      if (act) { stepAction(act, i); return; }
+      selectedStep = i; renderSteps(); renderPreview();
+    });
+    row.querySelector(".step-title").addEventListener("input", e => {
+      track.steps[i].title = e.target.value;
+      renderPreview();
+    });
+    list.appendChild(row);
+  });
+  const editable = track.steps.length - 1; // без финала
+  document.getElementById("steps-count").textContent = `${editable} / 50`;
+}
+
+function stepAction(act, i) {
+  if (act === "up" && i > 0) { [track.steps[i-1], track.steps[i]] = [track.steps[i], track.steps[i-1]]; selectedStep = i - 1; }
+  if (act === "down" && i < track.steps.length - 2) { [track.steps[i+1], track.steps[i]] = [track.steps[i], track.steps[i+1]]; selectedStep = i + 1; }
+  if (act === "copy") {
+    const copy = JSON.parse(JSON.stringify(track.steps[i]));
+    copy.title += " (копия)";
+    track.steps.splice(i + 1, 0, copy); selectedStep = i + 1;
+  }
+  if (act === "del") {
+    if (track.steps.length <= 2) { toast("В треке должен остаться хотя бы один шаг + финал"); return; }
+    track.steps.splice(i, 1); selectedStep = Math.min(selectedStep, track.steps.length - 1);
+  }
+  renderSteps(); renderPreview();
+}
+
+function addStep(type) {
+  const templates = {
+    card:  { type, title: "Новая карточка", body: "Текст карточки. Держите коротко: один экран, одна мысль." },
+    video: { type, title: "Новое видео", note: "Видео пока не добавлено." },
+    quiz:  { type, title: "Новый квиз", question: "Ваш вопрос?", options: ["Вариант 1", "Вариант 2", "Вариант 3"], correct: 0, feedback: "Пояснение к правильному ответу." },
+    form:  { type, title: "Новая форма", fields: [{ label: "Ваше имя", type: "text", required: true }, { label: "Комментарий", type: "textarea", required: false }] },
+  };
+  track.steps.splice(track.steps.length - 1, 0, templates[type]); // перед финалом
+  selectedStep = track.steps.length - 2;
+  renderSteps(); renderPreview();
+  toast("Шаг добавлен перед финалом");
+}
+
+document.querySelectorAll(".tool").forEach(t => t.addEventListener("click", () => addStep(t.dataset.add)));
+document.getElementById("add-step").addEventListener("click", () => addStep("card"));
+document.getElementById("btn-publish").addEventListener("click", () => {
+  track.published = !track.published; renderPublishState();
+  toast(track.published ? "Трек опубликован: ссылка и QR активны" : "Трек скрыт с публикации");
+});
+document.getElementById("btn-qr").addEventListener("click", e => {
+  e.stopPropagation();
+  const pop = document.getElementById("qr-popover-b");
+  fakeQR(document.getElementById("qr-svg-b"), document.getElementById("qr-cap-b"), track.published ? track.slug : "ссылка появится после публикации");
+  const r = e.target.getBoundingClientRect();
+  pop.style.left = Math.min(r.left - 120, window.innerWidth - 220) + "px";
+  pop.style.top = (r.bottom + 10) + "px";
+  pop.classList.add("show");
+});
+document.addEventListener("click", e => {
+  if (!e.target.closest("#qr-popover-b") && !e.target.closest("#btn-qr"))
+    document.getElementById("qr-popover-b").classList.remove("show");
+});
+
+/* ============================================================
+   Рендер одного шага (общий для превью и страницы прохождения)
+============================================================ */
+function stepContent(s) {
+  if (s.type === "card" || s.type === "video") {
+    return `<div class="story-copy">
+      ${s.video ? `<button type="button" class="story-play">${ic("play")}Смотреть · ${s.duration}</button>` : ""}
+      <h4 tabindex="-1"></h4>
+      <p></p>
+    </div>`;
+  }
+  if (s.type === "quiz") {
+    return `<div class="st-quiz">
+      <h4 tabindex="-1"></h4>
+      <div class="opts">${s.options.map(option =>
+        `<button type="button" class="opt" aria-pressed="false"><span class="radio" aria-hidden="true"></span>${option}</button>`
+      ).join("")}</div>
+      <div class="quiz-result" role="status"></div>
+    </div>`;
+  }
+  if (s.type === "form") {
+    return `<div class="st-form"><h4 tabindex="-1"></h4>
+      ${s.fields.map((f, i) => `
+        <label class="field">
+          <span>${f.label}${f.required ? " *" : ""}</span>
+          ${f.type === "textarea"
+            ? `<textarea rows="3" data-field="${i}" ${f.required ? "required" : ""}></textarea>`
+            : `<input type="${f.type}" data-field="${i}" ${f.required ? "required" : ""}>`}
+        </label>`).join("")}
+    </div>`;
+  }
+  return `<div class="st-final">
+    <div class="illus">${ic("party")}</div><h4 tabindex="-1"></h4><p></p>
+  </div>`;
+}
+
+function wireStep(content, step, next) {
+  if (step.type === "quiz") {
+    next.disabled = true;
+    const options = [...content.querySelectorAll(".opt")];
+    options.forEach((option, idx) => option.addEventListener("click", () => {
+      options.forEach((entry, i) => {
+        entry.classList.toggle("picked", i === idx);
+        entry.classList.toggle("correct", i === step.correct);
+        entry.classList.toggle("wrong", i === idx && idx !== step.correct);
+        entry.setAttribute("aria-pressed", String(i === idx));
+      });
+      const ok = idx === step.correct;
+      content.querySelector(".quiz-result").innerHTML =
+        `<div class="quiz-feedback ${ok ? "ok" : "err"}">
+          ${ic(ok ? "status-ok" : "close")}<span>${(ok ? "Верно! " : "Не совсем. ") + (step.feedback || "")}</span>
+        </div>`;
+      next.disabled = false;
+    }));
+  }
+  if (step.type === "form") {
+    const requiredFields = [...content.querySelectorAll("[required]")];
+    const update = () => { next.disabled = requiredFields.some(field => !field.value.trim()); };
+    content.addEventListener("input", update);
+    update();
+  }
+}
+
+function wireStoryVideo(screen, step) {
+  const video = screen.querySelector("video");
+  const button = screen.querySelector(".story-play");
+  const showPaused = () => { button.innerHTML = `${ic("play")}Смотреть · ${step.duration}`; };
+  const showUnavailable = () => {
+    video.hidden = true;
+    button.textContent = "Видео недоступно";
+    button.disabled = true;
+  };
+  video.addEventListener("play", () => { button.innerHTML = `${ic("pause")}Пауза`; });
+  video.addEventListener("pause", showPaused);
+  video.addEventListener("ended", showPaused);
+  video.addEventListener("error", showUnavailable);
+  button.addEventListener("click", () => {
+    if (video.paused) video.play().catch(error => {
+      if (error.name !== "AbortError") showUnavailable();
+    });
+    else video.pause();
+  });
+}
+
+function wireStorySwipe(screen, back, next) {
+  let swipeStart;
+  screen.onpointerdown = event => {
+    const fromControl = event.target.closest("button, input, textarea, label, a");
+    swipeStart = event.pointerType === "touch" && event.isPrimary && !fromControl ? event : null;
+  };
+  screen.onpointercancel = () => { swipeStart = null; };
+  screen.onpointerup = event => {
+    if (!swipeStart || event.pointerId !== swipeStart.pointerId) return;
+    const dx = event.clientX - swipeStart.clientX;
+    const dy = event.clientY - swipeStart.clientY;
+    swipeStart = null;
+    if (Math.abs(dx) > 44 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      (dx < 0 ? next : back).click();
+    }
+  };
+}
+
+function renderStory(screen, index, { onBack, onNext, finishLabel, focusTitle }) {
+  const step = track.steps[index];
+  const isLast = index === track.steps.length - 1;
+  screen.querySelector("video")?.pause();
+  screen.className = `screen story-${step.type}${step.image || step.video ? " story-media" : ""}`;
+  screen.innerHTML = `
+    ${step.image || step.video ? `<div class="story-backdrop" aria-hidden="true">
+      ${step.image ? `<img src="${step.image}" alt="">` : ""}
+      ${step.video ? `<video src="${step.video}" poster="${step.image}" preload="none" muted playsinline></video>` : ""}
+    </div>` : ""}
+    <div class="stories-bar" aria-hidden="true">${track.steps.map((_, i) =>
+      `<i class="${i < index ? "done" : i === index ? "current" : ""}"></i>`
+    ).join("")}</div>
+    <div class="screen-top">
+      <span class="brand">7steps</span>
+      <span class="counter" aria-label="Шаг ${index + 1} из ${track.steps.length}">${index + 1} / ${track.steps.length}</span>
+    </div>
+    <div class="screen-content">${stepContent(step)}</div>
+    <div class="screen-bottom">
+      <button type="button" class="btn-back" ${index === 0 ? "disabled" : ""} aria-label="Назад">${ic("left")}</button>
+      <button type="button" class="btn-next">${isLast ? finishLabel : `Далее${ic("right")}`}</button>
+    </div>`;
+  const heading = screen.querySelector("h4");
+  heading.textContent = step.type === "quiz" ? step.question || step.title : step.title;
+  const description = screen.querySelector(".screen-content p");
+  if (description) description.textContent = (step.type === "video" ? step.note : step.body) || "";
+  const back = screen.querySelector(".btn-back");
+  const next = screen.querySelector(".btn-next");
+  back.addEventListener("click", onBack);
+  next.addEventListener("click", onNext);
+  wireStep(screen.querySelector(".screen-content"), step, next);
+  if (step.video) wireStoryVideo(screen, step);
+  wireStorySwipe(screen, back, next);
+  if (focusTitle) heading.focus({ preventScroll: true });
+}
+
+function renderPreview(focusTitle = false) {
+  const index = Math.min(selectedStep, track.steps.length - 1);
+  const move = step => {
+    selectedStep = step;
+    renderSteps();
+    renderPreview(true);
+  };
+  renderStory(document.getElementById("preview-screen"), index, {
+    onBack: () => move(index - 1),
+    onNext: () => { if (index < track.steps.length - 1) move(index + 1); },
+    finishLabel: "Финиш",
+    focusTitle,
+  });
+  document.getElementById("preview-caption").textContent =
+    `Превью шага ${index + 1} из ${track.steps.length} (${TOOLS[track.steps[index].type].name.toLowerCase()})`;
+}
+
+function renderViewer(focusTitle = false) {
+  const index = viewState.idx;
+  const move = step => {
+    viewState.idx = step;
+    renderViewer(true);
+  };
+  renderStory(document.getElementById("view-screen"), index, {
+    onBack: () => move(index - 1),
+    onNext: () => {
+      if (index < track.steps.length - 1) move(index + 1);
+      else {
+        toast("Трек пройден! Ответы отправлены автору");
+        setTimeout(() => {
+          if (document.getElementById("page-view").classList.contains("visible") && viewState.idx === index) move(0);
+        }, 1400);
+      }
+    },
+    finishLabel: "Готово",
+    focusTitle,
+  });
+}
+
+/* ============================================================
+   Тост
+============================================================ */
+let toastTimer;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* init */
+/* отделка рамы iPhone: переключатель Cosmic Orange / Burgundy */
+function setFrame(f) {
+  document.documentElement.dataset.frame = f;
+  document.querySelectorAll(".frame-switch .swatch").forEach((b) =>
+    b.setAttribute("aria-pressed", String(b.dataset.frame === f)));
+  try { localStorage.setItem("frame-color", f); } catch (e) {}
+}
+document.querySelectorAll(".frame-switch .swatch").forEach((b) =>
+  b.addEventListener("click", () => setFrame(b.dataset.frame)));
+try { if (localStorage.getItem("frame-color") === "orange") setFrame("orange"); } catch (e) {}
+
+renderHome();
+navigate();
+</script>
+</body>
+</html>
