@@ -161,11 +161,12 @@
   }
   nav.tabs a:hover { background: var(--t-primary); color: var(--c-ink); }
   nav.tabs a:active { transform: translateY(1px); }
-  nav.tabs a.active { background: var(--t-primary); color: var(--c-ink); font-weight: 700; }
-  nav.tabs a.active::before {
+  nav.tabs a[aria-current="page"] { background: var(--t-primary); color: var(--c-ink); font-weight: 700; }
+  nav.tabs a[aria-current="page"]::before {
     content: ""; width: 6px; height: 6px; border-radius: 50%;
     background: var(--c-primary); flex: none;
   }
+  .tab-label-compact { display: none; }
   .top-hint { margin-left: auto; color: var(--c-muted); font-size: 12px; line-height: 1.3; }
 
   /* Переключатель отделки рамы iPhone */
@@ -649,15 +650,34 @@
   @media (max-width: 1080px) {
     .builder-layout { grid-template-columns: minmax(0, 1fr); }
     .preview-col { position: static; order: -1; }
-    nav.tabs { overflow-x: auto; scrollbar-width: none; }
-    nav.tabs::-webkit-scrollbar { display: none; }
     nav.tabs a { padding: 8px 12px; white-space: nowrap; }
     .top-hint { display: none; }
   }
+  @media (max-width: 768px) {
+    header.app {
+      display: grid; grid-template-columns: 1fr auto; gap: var(--sp-2xs) var(--sp-sm);
+      padding: var(--sp-xs) var(--sp-md);
+    }
+    .frame-switch { grid-column: 2; grid-row: 1; }
+    nav.tabs {
+      grid-column: 1 / -1; grid-row: 2;
+      display: grid; grid-template-columns: repeat(4, auto);
+    }
+    nav.tabs a {
+      min-height: 44px; padding: 0 var(--sp-2xs); justify-content: center;
+      font-size: 13px; white-space: normal; text-align: center;
+    }
+    nav.tabs a[aria-current="page"] { background: var(--t-primary-soft); }
+    nav.tabs a[aria-current="page"]::before { content: none; }
+    .tab-label-wide { display: none; }
+    .tab-label-compact { display: inline; }
+  }
+  @media (max-width: 359px) {
+    nav.tabs { margin-inline: calc(-1 * var(--sp-xs)); }
+    nav.tabs a { padding-inline: 0; }
+  }
   @media (max-width: 480px) {
     main { padding: var(--sp-md); }
-    header.app { padding: 8px var(--sp-md); gap: var(--sp-sm); }
-    .logo .word { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -707,10 +727,10 @@
 
 <header class="app">
   <div class="logo"><span class="badge7">7</span><span class="word">steps</span></div>
-  <nav class="tabs">
-    <a href="#home" data-nav="home" class="active">Главная</a>
+  <nav class="tabs" aria-label="Разделы 7steps">
+    <a href="#home" data-nav="home" aria-current="page">Главная</a>
     <a href="#builder" data-nav="builder">Конструктор</a>
-    <a href="#view" data-nav="view">Как видит посетитель</a>
+    <a href="#view" data-nav="view"><span class="tab-label-wide">Как видит посетитель</span><span class="tab-label-compact">Просмотр</span></a>
     <a href="#stats" data-nav="stats">Статистика</a>
   </nav>
   <div class="frame-switch" role="group" aria-label="Цветовая тема: Cosmic Orange или Burgundy">
@@ -944,7 +964,10 @@ function navigate() {
   document.querySelectorAll(".screen video").forEach(video => video.pause());
   document.querySelectorAll("section.page").forEach(s => s.classList.remove("visible"));
   document.getElementById("page-" + page).classList.add("visible");
-  document.querySelectorAll("nav.tabs a").forEach(a => a.classList.toggle("active", a.dataset.nav === page));
+  document.querySelectorAll("nav.tabs a").forEach(a => {
+    if (a.dataset.nav === page) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
   if (page === "builder") renderBuilder();
   if (page === "view") { viewState = { idx: 0 }; renderViewer(); }
   if (page === "stats") {
